@@ -85,6 +85,13 @@ def main():
 
     # ---------- 5. 正式运行实验 ----------
     for i, cond in enumerate(conditions):
+        # 每次进入新 trial 前，检查是否有强制退出信号（Esc键）
+        # 注意：这里只监听 Esc，不会影响 trial.py 里的正常按键
+        if 'escape' in event.getKeys(keyList=['escape']):
+            print("\n[警告] 主试按下了 Esc 键，实验提前终止！")
+            experiment_aborted = True
+            break  # 跳出循环，不再执行后续 trial
+
         # 在终端打印当前进度，方便主试监控
         print(f"Trial {i+1}/{len(conditions)}: {cond.trial_type} - SOA {cond.soa}ms")
         
